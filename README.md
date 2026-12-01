@@ -1,4 +1,4 @@
-# Guitar Shop — Co-op Shop Simulation (Code Showcase)
+# Guitar Shop Simulator— Co-op Shop Simulation (Code Showcase)
 
 A 2-player co-op guitar shop simulation built with **Unity** and **Netcode for GameObjects (NGO)**.
 Players order stock, carry boxes, fill shelves, set prices and serve AI customers together.
