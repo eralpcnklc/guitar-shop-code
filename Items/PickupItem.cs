@@ -43,6 +43,10 @@ namespace GuitarShop.Items
         [Tooltip("Bırakınca yeni pozisyon bu süre içinde gelmezse görsel yine de yerine oturur.")]
         [SerializeField] private float releaseVisualTimeout = 0.3f;
 
+      
+        private Transform leftHandGrip;
+        private Transform rightHandGrip;
+
         private readonly NetworkVariable<ulong> _holderId = new NetworkVariable<ulong>(
             NoHolder, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
@@ -67,6 +71,11 @@ namespace GuitarShop.Items
         /// <summary>Tutanın NetworkObjectId'si; kimse tutmuyorsa NoHolder.</summary>
         public ulong HolderId => _holderId.Value;
         public bool IsHeld => _holderId.Value != NoHolder;
+        
+        public Transform LeftHandGrip => leftHandGrip;
+        public Transform RightHandGrip => rightHandGrip;
+
+        public bool HasHandGrips => leftHandGrip != null && rightHandGrip != null;
 
         /// <summary>Tutan (oyuncu / NPC); kimse tutmuyorsa veya bu bilgisayarda bulunamıyorsa null.</summary>
         public ItemHolder Holder => ItemHolder.TryGet(_holderId.Value, out var holder) ? holder : null;
@@ -85,6 +94,7 @@ namespace GuitarShop.Items
             _networkTransform = GetComponent<NetworkTransform>();
             _networkRigidbody = GetComponent<NetworkRigidbody>();
             _colliders = GetComponentsInChildren<Collider>(true);
+            
 
             if (visual == null)
             {
@@ -98,6 +108,7 @@ namespace GuitarShop.Items
             }
 
             RecomputeDropRadius();
+            RefreshHandGripPoints();
         }
 
         public override void OnNetworkSpawn()
@@ -400,6 +411,20 @@ namespace GuitarShop.Items
                 radius = Mathf.Max(radius, extents.magnitude);
             }
             if (radius > 0f) DropRadius = Mathf.Min(radius, 0.5f);
+        }
+        public void RefreshHandGripPoints()
+        {
+            HandGripPoints gripPoints = GetComponentInChildren<HandGripPoints>();
+            if (gripPoints != null)
+            {
+                leftHandGrip = gripPoints.LeftGripPoint;
+                rightHandGrip = gripPoints.RightGripPoint;
+            }
+            else
+            {
+                leftHandGrip = null;
+                rightHandGrip = null;
+            }
         }
     }
 }

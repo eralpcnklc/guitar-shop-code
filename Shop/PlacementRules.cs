@@ -21,6 +21,7 @@ namespace GuitarShop.Shop
         BoxHasOtherProduct,
         BoxFull,
         HandsFull,
+        NotSameType
     }
 
     /// <summary>
@@ -61,12 +62,15 @@ namespace GuitarShop.Shop
             return TakeResult.Ok;
         }
 
-        public static TakeResult EvaluateTake(SlotContent slot, ProductData slotProduct, int boxProductId, int boxCount)
+        public static TakeResult EvaluateTake(SlotContent slot, ProductData slotProduct, int boxProductId, int boxCount,int shapeProductId)
         {
             if (slot.IsEmpty) return TakeResult.SlotEmpty;
             if (slotProduct == null) return TakeResult.UnknownProduct;
+            if(shapeProductId != 0 && slot.ProductId != shapeProductId ) return TakeResult.NotSameType;
             if (boxCount > 0 && boxProductId != slot.ProductId) return TakeResult.BoxHasOtherProduct;
             if (boxCount >= slotProduct.UnitsPerBox) return TakeResult.BoxFull;
+            
+            
             return TakeResult.Ok;
         }
 
@@ -93,6 +97,7 @@ namespace GuitarShop.Shop
                 case TakeResult.BoxHasOtherProduct: return "Kutuda başka bir ürün var";
                 case TakeResult.BoxFull: return "Kutu dolu";
                 case TakeResult.HandsFull: return "Elin dolu";
+                case TakeResult.NotSameType: return "Bu kutu bu ürüne uygun değil";
                 default: return null;
             }
         }

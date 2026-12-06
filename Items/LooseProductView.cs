@@ -44,12 +44,17 @@ namespace GuitarShop.Items
 
             if (_instance != null)
             {
+                _instance.SetActive(false);
                 Destroy(_instance);
                 _instance = null;
             }
 
             Transform visualRoot = GetVisualRoot();
-            if (product == null || product.DisplayPrefab == null || visualRoot == null) return;
+            if (product == null || product.DisplayPrefab == null || visualRoot == null)
+            {
+                _product.RefreshHandGripPoints();
+                return;
+            } 
 
             _instance = Instantiate(product.DisplayPrefab, visualRoot);
             _instance.name = product.Id;
@@ -77,7 +82,7 @@ namespace GuitarShop.Items
                 physicsCollider.center = Vector3.zero;
                 physicsCollider.size = size;
             }
-
+            _product.RefreshHandGripPoints();
             _product.RecomputeDropRadius();
         }
 
