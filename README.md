@@ -50,8 +50,7 @@ sequenceDiagram
 
 I built this project with an **AI-assisted workflow**: I designed the systems and the multiplayer architecture, then reviewed, debugged and extended the generated code until I could explain every part of it.
 
-Features I wrote myself include the **networked door and light switch** (and the `NetworkToggle` base class they share), the **sales board**, the **sound manager**, **per-product box sizing**, and the **unit tests**. I also modeled the door and the light switch in Blender.
-
+Features I wrote myself include the **networked door and light switch** (and the `NetworkToggle` base class they share), the **sales board**, the **sound manager**, **per-product box sizing**,IK-Based hand placement , NetworkInteractable refactor , fixed box shapes, thrash bin and the **unit tests**. I also modeled the door and the light switch in Blender.
 ## Tech
 
 Unity 6 · C# · Netcode for GameObjects · NavMesh · Unity Test Runner (NUnit) · Git LFS
@@ -59,7 +58,6 @@ Unity 6 · C# · Netcode for GameObjects · NavMesh · Unity Test Runner (NUnit)
 ## Next up
 
 - Repair station for damaged products
-- IK-based hand placement for carrying boxes of any size
 - Custom product models
 - Relay support for online play without port setup
 
