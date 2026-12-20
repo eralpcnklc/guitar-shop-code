@@ -1,5 +1,6 @@
 using GuitarShop.Core;
 using GuitarShop.Player;
+using GuitarShop.Shop;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -25,15 +26,22 @@ namespace GuitarShop.Interaction
         [SerializeField, FormerlySerializedAs("interactAction")] private InputAction primaryAction = new InputAction("Interact", InputActionType.Button);
         [SerializeField] private InputAction secondaryAction = new InputAction("InteractSecondary", InputActionType.Button);
 
+        
+        
         private PlayerCarry _carry;
 
         public PlayerCarry Carry => _carry;
+
+        private string _lastDropName;
+        private InteractionOption _dropOption;
 
         /// <summary>E satırı (yoksa None).</summary>
         public InteractionOption PrimaryOption { get; private set; }
 
         /// <summary>R satırı (yoksa None).</summary>
         public InteractionOption SecondaryOption { get; private set; }
+        
+        
 
         private void Awake()
         {
@@ -74,7 +82,15 @@ namespace GuitarShop.Interaction
             bool dropOnPrimary = PrimaryOption.IsNone && _carry.IsHolding;
             if (dropOnPrimary)
             {
-                PrimaryOption = InteractionOption.Available($"E ile bırak: {_carry.HeldItem.DisplayName}");
+                string itemName = _carry.HeldItem.DisplayName;
+                if (itemName != _lastDropName)
+                {
+                    _lastDropName = itemName;
+                    _dropOption = InteractionOption.Available($"E ile bırak: {itemName}");
+                }
+
+                PrimaryOption = _dropOption;
+
             }
 
             if (primaryAction.WasPressedThisFrame() && PrimaryOption.Enabled)
@@ -97,8 +113,17 @@ namespace GuitarShop.Interaction
             {
                 return null;
             }
-            return hit.collider.GetComponentInParent<IInteractable>();   
+            var target = hit.collider.GetComponentInParent<IInteractable>();
+            if (target is NetworkInteractable networkInteractable)
+            {
+                if (hit.distance > networkInteractable.MaxUseDistance) return null;
+            }
+            return target;
             
         }
+
+
+
+        
     }
 }
